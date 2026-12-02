@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contattami | Sabina Canea</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
-    <meta name="description" content="Portfolio di Sabina Canea, UX/UI designer con background in fashion design.">
+  <meta name="description" content="Portfolio di Sabina Canea, UX/UI designer con background in fashion design.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Contattami | Sabina Canea">
@@ -15,6 +16,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
   <nav class="navbar navbar-expand-md fixed-top bg-white shadow-sm">
@@ -59,9 +61,30 @@
       </div>
 
       <button type="submit" class="btn-invia">Invia messaggio</button>
+      <p id="esito" role="status"></p>
     </form>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+  <script>
+    emailjs.init({ publicKey: "dQ5rxFEzgtyYy5cTz" });
+
+    const form = document.querySelector(".form-contatti");
+    const esito = document.getElementById("esito");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      esito.textContent = "Invio in corso...";
+      emailjs.sendForm("service_n8wudjg", "template_nkog5jm", this)
+        .then(function () {
+          esito.textContent = "Messaggio inviato, grazie!";
+          form.reset();
+        }, function () {
+          esito.textContent = "Qualcosa è andato storto, riprova più tardi.";
+        });
+    });
+  </script>
+  </body>
+
 </html>
